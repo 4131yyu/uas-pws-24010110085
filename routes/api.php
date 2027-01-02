@@ -19,3 +19,9 @@ Route::prefix('v1')->group(function (): void {
             ->name('api.v1.auth.me');
     });
 });
+
+Route::fallback(function () {
+    return response()->json([
+        'message' => 'Endpoint tidak ditemukan.',
+    ], 404);
+});
