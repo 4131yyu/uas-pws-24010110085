@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role; //sy tambahin biyu soanya eror tadi, ini bagian punya mu, mungkin km lupa
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -31,5 +32,10 @@ class DatabaseSeeder extends Seeder
                 ],
             );
         }
+        // === START R5: locations (Haekal) ===
+        $this->call(LocationSeeder::class);
+        // === END R5: locations (Haekal) ===
     }
+
+    
 }
