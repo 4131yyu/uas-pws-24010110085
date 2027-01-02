@@ -38,5 +38,10 @@ class DatabaseSeeder extends Seeder
         // === START R1: categories (Abiyyu) ===
         $this->call(CategorySeeder::class);
         // === END R1: categories (Abiyyu) ===
+        // === START R5: locations (Haekal) ===
+        $this->call(LocationSeeder::class);
+        // === END R5: locations (Haekal) ===
     }
+
+    
 }

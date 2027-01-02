@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
+use App\Enums\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -37,5 +41,16 @@ class AppServiceProvider extends ServiceProvider
             return in_array($user->role, [Role::Admin, Role::Petugas], true);
         });
         // === END R1: categories (Abiyyu) ===
+
+        // === START R5: locations (Haekal) ===
+        Gate::define('view-locations', function (User $user): bool {
+            return in_array($user->role, [Role::Mahasiswa, Role::Petugas, Role::Admin], true);
+        });
+
+        Gate::define('manage-locations', function (User $user): bool {
+            return $user->role === Role::Admin;
+        });
+        // === END R5: locations (Haekal) ===
     }
+    
 }
