@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
+use App\Enums\Role;
+use App\Models\User;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
@@ -33,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($email.'|'.$request->ip());
         });
 
+        // === START R1: categories (Abiyyu) ===
+        Gate::define('manage-categories', function (User $user): bool {
+            return in_array($user->role, [Role::Admin, Role::Petugas], true);
+        });
+        // === END R1: categories (Abiyyu) ===
 
         // === START R5: locations (Haekal) ===
         Gate::define('view-locations', function (User $user): bool {
