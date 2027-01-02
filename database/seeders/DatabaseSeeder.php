@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,6 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // === START FASE 0: CORE (Abiyyu) ===
         $accounts = [
             ['name' => 'Admin Kampus', 'email' => 'admin@kampus.ac.id', 'role' => Role::Admin, 'password' => 'admin123'],
             ['name' => 'Petugas Peminjaman', 'email' => 'petugas@kampus.ac.id', 'role' => Role::Petugas, 'password' => 'petugas123'],
@@ -31,5 +33,10 @@ class DatabaseSeeder extends Seeder
                 ],
             );
         }
+        // === END FASE 0: CORE (Abiyyu) ===
+
+        // === START R1: categories (Abiyyu) ===
+        $this->call(CategorySeeder::class);
+        // === END R1: categories (Abiyyu) ===
     }
 }
